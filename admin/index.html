@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio studio · Mariama Sanyang</title>
+    <link rel="icon" href="/ms.svg" />
+    <link rel="stylesheet" href="/admin/style.css" />
+    <script type="module" src="/admin/app.js"></script>
+  </head>
+  <body>
+    <aside id="sidebar" hidden>
+      <div class="brand">
+        <img src="/ms.svg" width="39" height="42" alt="MS" /><span>Portfolio <em>Studio</em></span>
+        <button
+          class="icon mobile"
+          id="close-nav"
+          aria-label="Close navigation"
+          data-icon="close"
+        ></button>
+      </div>
+      <nav id="tabs" aria-label="Studio">
+        <h2>Workspace</h2>
+        <button data-tab="overview"><i data-icon="grid"></i>Overview</button>
+        <button data-tab="drafts"><i data-icon="draft"></i>Drafts<span></span></button>
+        <button data-tab="profile"><i data-icon="person"></i>My profile<span></span></button>
+        <h2>Content</h2>
+        <button data-tab="project"><i data-icon="project"></i>Projects<span></span></button>
+        <button data-tab="film"><i data-icon="film"></i>Documentaries<span></span></button>
+        <button data-tab="article">
+          <i data-icon="article"></i>Insights &amp; Publications<span></span>
+        </button>
+      </nav>
+      <div class="profile">
+        <div class="avatar"><img alt="" hidden /></div>
+        <span>Mariama Sanyang<small>Owner</small></span>
+        <button
+          class="icon"
+          id="logout"
+          title="Sign out"
+          aria-label="Sign out"
+          data-icon="logout"
+        ></button>
+      </div>
+    </aside>
+    <div id="scrim" hidden></div>
+    <header id="top" hidden>
+      <button
+        id="menu"
+        class="icon mobile"
+        data-icon="menu"
+        aria-label="Open navigation"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      ></button>
+      <div id="crumb">Overview</div>
+      <button id="back" hidden></button>
+      <a href="/" target="_blank" rel="noopener" aria-label="View website"
+        ><i data-icon="external"></i><span>View website</span></a
+      >
+      <details id="create">
+        <summary class="primary"><i data-icon="plus"></i>Create<i data-icon="down"></i></summary>
+        <div class="dropdown">
+          <button data-add="project"><i data-icon="project"></i>Add project</button>
+          <button data-add="film"><i data-icon="film"></i>Add documentary</button>
+          <button data-add="article"><i data-icon="article"></i>Write article</button>
+        </div>
+      </details>
+    </header>
+    <main>
+      <p id="loading">Opening your studio…</p>
+      <section id="access" hidden>
+        <div class="intro">
+          <div class="owner"><img src="/ms.svg" width="43" height="46" alt="" />Mariama Sanyang</div>
+          <h1>Portfolio <em>Studio</em></h1>
+          <p id="welcome"></p>
+          <form id="sign">
+            <div>
+              <label for="password">Password</label>
+              <div class="password">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  minlength="12"
+                  maxlength="256"
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  class="icon"
+                  id="reveal"
+                  data-icon="eye"
+                  aria-label="Show password"
+                ></button>
+              </div>
+            </div>
+            <label id="confirm" hidden
+              >Confirm password<input type="password" name="repeat" autocomplete="new-password"
+            /></label>
+            <button type="submit" class="primary"><span>Sign in</span><i data-icon="arrow"></i></button>
+            <p role="alert"></p>
+          </form>
+          <a href="/"><i data-icon="left"></i>Back to website</a>
+        </div>
+        <div class="landscape"></div>
+      </section>
+      <section id="library" hidden>
+        <div class="hero">
+          <div id="today"></div>
+          <h1>Welcome back, <em>Mariama</em></h1>
+          <div id="stats"></div>
+        </div>
+        <div class="bar tools">
+          <h2 id="heading"></h2>
+          <div class="filters">
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input type="search" id="query" placeholder="Search content…" aria-label="Search content"
+            /></label>
+            <label class="filter-control"
+              ><i data-icon="filter"></i
+              ><select id="status" aria-label="Filter content">
+                <option value="">All statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Drafts</option>
+                <option value="edits">Unpublished edits</option>
+                <option value="featured">Featured</option></select
+              ><i data-icon="down"></i
+            ></label>
+          </div>
+        </div>
+        <p id="message" role="status"></p>
+        <div id="rows"></div>
+      </section>
+      <section id="editor" hidden>
+        <div class="editor-heading">
+          <h1></h1>
+          <span id="edit-state"></span>
+        </div>
+        <form id="edit">
+          <div id="fields"></div>
+          <aside>
+            <h2 id="image-label">Cover image</h2>
+            <div class="cover">
+              <img alt="Cover preview" hidden /><span><i data-icon="image"></i>No cover selected</span>
+            </div>
+            <div class="choose">
+              <label class="file"
+                ><i data-icon="upload"></i>Choose image<input
+                  id="upload"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp" /></label
+              ><button type="button" id="remove">Remove</button>
+            </div>
+            <small id="image-help"></small>
+            <label
+              >Image description<input
+                name="alt"
+                maxlength="240"
+                placeholder="Describe the image for screen readers"
+            /></label>
+            <label id="featured"
+              ><input type="checkbox" name="featured" /> Show in Selected work on the homepage</label
+            >
+            <p id="hint"></p>
+          </aside>
+          <div class="toolbar">
+            <p role="alert"></p>
+            <div class="secondary">
+              <button type="button" id="archive"></button>
+              <button type="button" id="discard">Discard edits</button>
+            </div>
+            <button value="preview" type="submit"><i data-icon="eye"></i>Preview</button>
+            <button value="draft" type="submit" class="outline">Save draft</button>
+            <button value="publish" type="submit" class="primary">Publish</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <dialog id="preview" aria-label="Page preview">
+      <div class="bar">
+        <span id="preview-title">Private preview</span>
+        <select aria-label="Preview page" id="preview-page" hidden>
+          <option value="html">About page</option>
+          <option value="home">Homepage</option></select
+        ><button>Close preview</button>
+      </div>
+      <iframe title="Preview of the public page" sandbox="allow-same-origin"></iframe>
+    </dialog>
+    <noscript>Enable JavaScript to manage your work.</noscript>
+  </body>
+</html>
